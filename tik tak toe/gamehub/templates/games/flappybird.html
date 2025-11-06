@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flappy Bird - GameHub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .game-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: calc(100vh - 60px);
+            padding: 2rem;
+        }
+
+        .game-title {
+            color: #fff;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        #gameCanvas {
+            border: 2px solid rgba(124, 58, 237, 0.5);
+            border-radius: 8px;
+            background-color: #111827;
+        }
+
+        .score {
+            color: white;
+            font-size: 1.5rem;
+            margin: 1rem 0;
+        }
+
+        .control-btn {
+            background: linear-gradient(45deg, #7c3aed, #2d87ff);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            margin-top: 1rem;
+            transition: transform 0.2s ease;
+        }
+
+        .control-btn:hover {
+            transform: scale(1.05);
+        }
+
+        #gameOver {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(17, 24, 39, 0.95);
+            padding: 2rem;
+            border-radius: 16px;
+            text-align: center;
+            z-index: 100;
+        }
+
+        #gameOver h2 {
+            color: #fff;
+            margin-bottom: 1rem;
+        }
+
+        #finalScore {
+            color: #7c3aed;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Hide navbar */
+        .navbar {
+            display: none;
+        }
+
+        /* Logo and brand in top left */
+        .brand-header {
+            position: fixed;
+            top: 1rem;
+            left: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            z-index: 100;
+        }
+
+        .brand-logo {
+            width: 35px;
+            height: 35px;
+            filter: drop-shadow(0 0 10px rgba(255, 107, 53, 0.4));
+        }
+
+        .brand-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ff6b35, #f7931e, #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.5px;
+        }
+
+        /* Home button in top right */
+        .home-btn {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.2), rgba(247, 147, 30, 0.2));
+            color: white;
+            border: 2px solid rgba(255, 107, 53, 0.5);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-decoration: none;
+            z-index: 100;
+        }
+
+        .home-btn:hover {
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.4), rgba(247, 147, 30, 0.4));
+            border-color: #ff6b35;
+            transform: translateY(-2px);
+        }
+
+        /* Adjust game container */
+        .game-container {
+            padding-top: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Brand Header (Top Left) -->
+    <div class="brand-header">
+        <svg class="brand-logo" viewBox="0 0 100 100">
+            <polygon points="10,10 90,10 50,90" fill="none" stroke="#ff6b35" stroke-width="4"/>
+            <circle cx="50" cy="40" r="5" fill="#f7931e"/>
+        </svg>
+        <span class="brand-name">GameHub</span>
+    </div>
+
+    <!-- Home Button (Top Right) -->
+    <a href="{{ url_for('home') }}" class="home-btn">HOME</a>
+
+    <div class="game-container">
+        <h1 class="game-title">Flappy Bird</h1>
+        <div class="score">Score: <span id="score">0</span></div>
+        <canvas id="gameCanvas" width="400" height="600"></canvas>
+        <button class="control-btn" id="startBtn">Start Game</button>
+    </div>
+
+    <div id="gameOver">
+        <h2>Game Over!</h2>
+        <p>Final Score: <span id="finalScore">0</span></p>
+        <button class="control-btn" onclick="location.reload()">Play Again</button>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        const startBtn = document.getElementById('startBtn');
+        const scoreElement = document.getElementById('score');
+        const gameOverScreen = document.getElementById('gameOver');
+        const finalScoreElement = document.getElementById('finalScore');
+
+        // Game variables
+        const bird = {
+            x: 50,
+            y: canvas.height / 2,
+            radius: 20,
+            gravity: 0.5,
+            velocity: 0,
+            jump: -8
+        };
+
+        const pipeWidth = 50;
+        const pipeGap = 150;
+        let pipes = [];
+        let score = 0;
+        let gameRunning = false;
+        let animationFrame;
+
+        // Colors
+        const birdColor = '#ff6b35';
+        const pipeColor = '#00d4aa';
+        const backgroundColor = '#111827';
+
+        function drawBird() {
+            ctx.fillStyle = birdColor;
+            ctx.beginPath();
+            ctx.arc(bird.x, bird.y, bird.radius, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        function drawPipes() {
+            pipes.forEach(pipe => {
+                ctx.fillStyle = pipeColor;
+                // Top pipe
+                ctx.fillRect(pipe.x, 0, pipeWidth, pipe.top);
+                // Bottom pipe
+                ctx.fillRect(pipe.x, pipe.top + pipeGap, pipeWidth, canvas.height - (pipe.top + pipeGap));
+            });
+        }
+
+        function createPipe() {
+            const minHeight = 50;
+            const maxHeight = canvas.height - pipeGap - minHeight;
+            const pipe = {
+                x: canvas.width,
+                top: Math.random() * (maxHeight - minHeight) + minHeight,
+                passed: false
+            };
+            pipes.push(pipe);
+        }
+
+        function updatePipes() {
+            pipes.forEach(pipe => {
+                pipe.x -= 2;
+                
+                // Check if bird passed the pipe
+                if (!pipe.passed && bird.x > pipe.x + pipeWidth) {
+                    score++;
+                    scoreElement.textContent = score;
+                    pipe.passed = true;
+                }
+            });
+
+            // Remove pipes that are off screen
+            pipes = pipes.filter(pipe => pipe.x + pipeWidth > 0);
+
+            // Add new pipe when needed
+            if (pipes.length === 0 || pipes[pipes.length - 1].x < canvas.width - 300) {
+                createPipe();
+            }
+        }
+
+        function checkCollision() {
+            // Check floor and ceiling
+            if (bird.y - bird.radius <= 0 || bird.y + bird.radius >= canvas.height) {
+                return true;
+            }
+
+            // Check pipes
+            return pipes.some(pipe => {
+                return bird.x + bird.radius > pipe.x && 
+                       bird.x - bird.radius < pipe.x + pipeWidth && 
+                       (bird.y - bird.radius < pipe.top || 
+                        bird.y + bird.radius > pipe.top + pipeGap);
+            });
+        }
+
+        function gameLoop() {
+            if (!gameRunning) return;
+
+            // Clear canvas
+            ctx.fillStyle = backgroundColor;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Update bird position
+            bird.velocity += bird.gravity;
+            bird.y += bird.velocity;
+
+            // Draw game elements
+            drawBird();
+            updatePipes();
+            drawPipes();
+
+            // Check for collision
+            if (checkCollision()) {
+                gameOver();
+                return;
+            }
+
+            animationFrame = requestAnimationFrame(gameLoop);
+        }
+
+        function gameOver() {
+            gameRunning = false;
+            gameOverScreen.style.display = 'block';
+            finalScoreElement.textContent = score;
+            cancelAnimationFrame(animationFrame);
+        }
+
+        function startGame() {
+            // Reset game state
+            bird.y = canvas.height / 2;
+            bird.velocity = 0;
+            pipes = [];
+            score = 0;
+            scoreElement.textContent = score;
+            gameOverScreen.style.display = 'none';
+            gameRunning = true;
+
+            // Start the game loop
+            gameLoop();
+            startBtn.style.display = 'none';
+        }
+
+        // Event listeners
+        startBtn.addEventListener('click', startGame);
+
+        document.addEventListener('keydown', (e) => {
+            if (e.code === 'Space' && gameRunning) {
+                bird.velocity = bird.jump;
+            }
+        });
+
+        document.addEventListener('click', () => {
+            if (gameRunning) {
+                bird.velocity = bird.jump;
+            }
+        });
+
+        // Initial draw
+        ctx.fillStyle = backgroundColor;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        drawBird();
+    </script>
+</body>
+</html>

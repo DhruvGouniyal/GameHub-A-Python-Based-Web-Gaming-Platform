@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+    <defs>
+        <linearGradient id="sandGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#f4a460;stop-opacity:1" />
+            <stop offset="50%" style="stop-color:#d2691e;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#cd853f;stop-opacity:1" />
+        </linearGradient>
+        <filter id="sandGlow">
+            <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+            <feMerge>
+                <feMergeNode in="coloredBlur"/>
+                <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+        </filter>
+        <radialGradient id="circleGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" style="stop-color:#8B4513;stop-opacity:0.3" />
+            <stop offset="100%" style="stop-color:#8B4513;stop-opacity:0" />
+        </radialGradient>
+    </defs>
+
+    <!-- Background Circle -->
+    <circle cx="100" cy="100" r="90" fill="url(#circleGrad)" opacity="0.4"/>
+
+    <!-- Tetris Grid Background -->
+    <rect x="60" y="30" width="80" height="140" fill="none" stroke="rgba(139, 69, 19, 0.2)" stroke-width="2" rx="8"/>
+    
+    <!-- Sand Particles (Falling) -->
+    <g filter="url(#sandGlow)">
+        <!-- Top falling particles -->
+        <circle cx="75" cy="45" r="3" fill="#f4a460" opacity="0.8">
+            <animate attributeName="cy" values="45;160" dur="2s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.8;0.3" dur="2s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="85" cy="35" r="2.5" fill="#d2691e" opacity="0.7">
+            <animate attributeName="cy" values="35;155" dur="2.3s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.7;0.2" dur="2.3s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="95" cy="50" r="3.5" fill="#cd853f" opacity="0.9">
+            <animate attributeName="cy" values="50;165" dur="1.8s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.9;0.3" dur="1.8s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="105" cy="40" r="2.8" fill="#f4a460" opacity="0.8">
+            <animate attributeName="cy" values="40;158" dur="2.1s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.8;0.2" dur="2.1s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="115" cy="55" r="3.2" fill="#d2691e" opacity="0.85">
+            <animate attributeName="cy" values="55;162" dur="1.9s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.85;0.3" dur="1.9s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="125" cy="48" r="2.6" fill="#cd853f" opacity="0.75">
+            <animate attributeName="cy" values="48;160" dur="2.2s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.75;0.2" dur="2.2s" repeatCount="indefinite"/>
+        </circle>
+    </g>
+
+    <!-- Tetris L-Block (Sand Texture) -->
+    <g transform="translate(70, 80)" filter="url(#sandGlow)">
+        <rect x="0" y="0" width="18" height="18" fill="url(#sandGradient)" rx="2" opacity="0.95">
+            <animate attributeName="y" values="0;5;0" dur="3s" repeatCount="indefinite"/>
+        </rect>
+        <rect x="0" y="20" width="18" height="18" fill="url(#sandGradient)" rx="2" opacity="0.95">
+            <animate attributeName="y" values="20;25;20" dur="3s" repeatCount="indefinite"/>
+        </rect>
+        <rect x="0" y="40" width="18" height="18" fill="url(#sandGradient)" rx="2" opacity="0.95">
+            <animate attributeName="y" values="40;45;40" dur="3s" repeatCount="indefinite"/>
+        </rect>
+        <rect x="20" y="40" width="18" height="18" fill="url(#sandGradient)" rx="2" opacity="0.95">
+            <animate attributeName="y" values="40;45;40" dur="3s" repeatCount="indefinite"/>
+        </rect>
+    </g>
+
+    <!-- Tetris T-Block (Sand Texture) -->
+    <g transform="translate(100, 120)" filter="url(#sandGlow)">
+        <rect x="0" y="0" width="18" height="18" fill="#cd853f" rx="2" opacity="0.9">
+            <animate attributeName="y" values="0;4;0" dur="2.5s" repeatCount="indefinite"/>
+        </rect>
+        <rect x="20" y="0" width="18" height="18" fill="#d2691e" rx="2" opacity="0.9">
+            <animate attributeName="y" values="0;4;0" dur="2.5s" repeatCount="indefinite"/>
+        </rect>
+        <rect x="40" y="0" width="18" height="18" fill="#f4a460" rx="2" opacity="0.9">
+            <animate attributeName="y" values="0;4;0" dur="2.5s" repeatCount="indefinite"/>
+        </rect>
+        <rect x="20" y="20" width="18" height="18" fill="#cd853f" rx="2" opacity="0.9">
+            <animate attributeName="y" values="20;24;20" dur="2.5s" repeatCount="indefinite"/>
+        </rect>
+    </g>
+
+    <!-- Sand Pile at Bottom -->
+    <g opacity="0.7">
+        <ellipse cx="100" cy="165" rx="35" ry="8" fill="#8B4513"/>
+        <ellipse cx="100" cy="163" rx="32" ry="6" fill="#A0522D"/>
+        <ellipse cx="100" cy="161" rx="28" ry="5" fill="#CD853F"/>
+    </g>
+
+    <!-- More Sand Particles (Small grains) -->
+    <g opacity="0.6">
+        <circle cx="70" cy="155" r="1.5" fill="#D2691E">
+            <animate attributeName="cy" values="155;157;155" dur="2s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="130" cy="158" r="1.8" fill="#F4A460">
+            <animate attributeName="cy" values="158;160;158" dur="2.2s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="85" cy="160" r="1.3" fill="#CD853F">
+            <animate attributeName="cy" values="160;162;160" dur="1.8s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="115" cy="156" r="1.6" fill="#D2691E">
+            <animate attributeName="cy" values="156;158;156" dur="2.1s" repeatCount="indefinite"/>
+        </circle>
+    </g>
+</svg>

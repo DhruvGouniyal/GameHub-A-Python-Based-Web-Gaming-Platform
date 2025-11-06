@@ -1,0 +1,37 @@
+# Question:
+# Write a Python program that accepts a list of integers from the user. The program should:
+
+# Sort the list in ascending order using any sorting algorithm (you may not use Python’s built-in sort() or sorted() functions).
+
+# Ask the user to enter a number to search.
+
+# Use binary search to find whether the number exists in the sorted list.
+def binary_search(arr, target):
+    low = 0
+    high = len(arr) - 1
+    while low <= high:
+        mid = (low + high) // 2
+        if arr[mid] == target:
+            return True
+        elif arr[mid] < target:
+            low = mid + 1
+        else:
+            high = mid - 1
+    return False
+def bubble_sort(arr):
+    n = len(arr)
+    for i in range(n):
+        for j in range(0, n-i-1):
+            if arr[j] > arr[j+1]:
+                arr[j], arr[j+1] = arr[j+1], arr[j]
+    return arr
+if __name__ == "__main__":
+    user_input = input("Enter a list of integers separated by spaces: ")
+    int_list = list(map(int, user_input.split()))
+    sorted_list = bubble_sort(int_list)
+    print(f"Sorted list: {sorted_list}")
+    target = int(input("Enter a number to search: "))
+    if binary_search(sorted_list, target):
+        print(f"{target} exists in the list.")
+    else:
+        print(f"{target} does not exist in the list.")

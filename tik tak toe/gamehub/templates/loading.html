@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loading - GameHub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #ff6b35;
+            --accent-color: #f7931e;
+            --neon-color: #00d4aa;
+            --text-color: #f8fafc;
+            --background-color: #0f0f0f;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 50%, #0f0f0f 100%);
+            color: var(--text-color);
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .loading-container {
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .gamepad-container {
+            position: relative;
+            width: 300px;
+            height: 200px;
+            margin: 0 auto 3rem auto;
+        }
+
+        .gamepad {
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transform: scale(0.5);
+        }
+
+        .gamepad-body {
+            fill: none;
+            stroke: rgba(255, 255, 255, 0.3);
+            stroke-width: 3;
+            filter: drop-shadow(0 0 10px rgba(124, 58, 237, 0.5));
+        }
+
+        .gamepad-fill {
+            fill: url(#neonGradient);
+            opacity: 0;
+        }
+
+        .button, .dpad, .stick {
+            fill: none;
+            stroke: rgba(255, 255, 255, 0.4);
+            stroke-width: 2;
+        }
+
+        .button-fill, .dpad-fill, .stick-fill {
+            fill: var(--neon-color);
+            opacity: 0;
+            filter: drop-shadow(0 0 8px var(--neon-color));
+        }
+
+        .loading-text {
+            font-size: 2.5rem;
+            font-weight: 600;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            opacity: 0;
+        }
+
+        .loading-subtitle {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 2rem;
+            opacity: 0;
+        }
+
+        .progress-container {
+            width: 300px;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            margin: 0 auto;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-bar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--neon-color), var(--accent-color));
+            border-radius: 10px;
+            position: relative;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+        }
+
+        .progress-bar::after {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            border-radius: 10px;
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .percentage {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--neon-color);
+            margin-top: 1rem;
+            text-shadow: 0 0 10px var(--neon-color);
+            opacity: 0;
+        }
+
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--neon-color);
+            border-radius: 50%;
+            opacity: 0;
+            box-shadow: 0 0 10px var(--neon-color);
+        }
+
+        /* Animated background */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 20%, rgba(255, 107, 53, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(0, 212, 170, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 60%, rgba(247, 147, 30, 0.08) 0%, transparent 50%);
+            animation: bgPulse 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes bgPulse {
+            0% { opacity: 0.3; }
+            100% { opacity: 0.7; }
+        }
+
+        .glow-text {
+            text-shadow: 0 0 20px currentColor;
+        }
+    </style>
+</head>
+<body>
+    <div class="animated-bg"></div>
+    <div class="particles" id="particles"></div>
+    
+    <div class="loading-container">
+        <div class="gamepad-container">
+            <svg class="gamepad" viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="neonGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#7c3aed;stop-opacity:0.8" />
+                        <stop offset="50%" style="stop-color:#00ffff;stop-opacity:0.9" />
+                        <stop offset="100%" style="stop-color:#2d87ff;stop-opacity:0.8" />
+                    </linearGradient>
+                </defs>
+                
+                <!-- Main gamepad body -->
+                <path class="gamepad-body" d="M50 80 Q50 50 80 50 L220 50 Q250 50 250 80 L250 120 Q250 150 220 150 L190 150 Q180 150 180 140 L180 120 L120 120 L120 140 Q120 150 110 150 L80 150 Q50 150 50 120 Z"/>
+                <path class="gamepad-fill" d="M50 80 Q50 50 80 50 L220 50 Q250 50 250 80 L250 120 Q250 150 220 150 L190 150 Q180 150 180 140 L180 120 L120 120 L120 140 Q120 150 110 150 L80 150 Q50 150 50 120 Z"/>
+                
+                <!-- D-pad -->
+                <rect class="dpad" x="85" y="85" width="8" height="24" rx="2"/>
+                <rect class="dpad" x="77" y="93" width="24" height="8" rx="2"/>
+                <rect class="dpad-fill" x="85" y="85" width="8" height="24" rx="2"/>
+                <rect class="dpad-fill" x="77" y="93" width="24" height="8" rx="2"/>
+                
+                <!-- Action buttons -->
+                <circle class="button" cx="215" cy="85" r="8"/>
+                <circle class="button" cx="235" cy="95" r="8"/>
+                <circle class="button" cx="195" cy="95" r="8"/>
+                <circle class="button" cx="215" cy="105" r="8"/>
+                
+                <circle class="button-fill" cx="215" cy="85" r="8"/>
+                <circle class="button-fill" cx="235" cy="95" r="8"/>
+                <circle class="button-fill" cx="195" cy="95" r="8"/>
+                <circle class="button-fill" cx="215" cy="105" r="8"/>
+                
+                <!-- Analog sticks -->
+                <circle class="stick" cx="125" cy="125" r="12"/>
+                <circle class="stick" cx="175" cy="125" r="12"/>
+                <circle class="stick-fill" cx="125" cy="125" r="12"/>
+                <circle class="stick-fill" cx="175" cy="125" r="12"/>
+            </svg>
+        </div>
+        
+        <h1 class="loading-text glow-text">GameHub</h1>
+        <p class="loading-subtitle">Initializing your gaming experience...</p>
+        
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+        
+        <div class="percentage" id="percentage">0%</div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const progressBar = document.getElementById('progressBar');
+            const percentage = document.getElementById('percentage');
+            
+            // Create floating particles
+            function createParticles() {
+                const particlesContainer = document.getElementById('particles');
+                for (let i = 0; i < 50; i++) {
+                    const particle = document.createElement('div');
+                    particle.className = 'particle';
+                    particle.style.left = Math.random() * 100 + '%';
+                    particle.style.top = Math.random() * 100 + '%';
+                    particlesContainer.appendChild(particle);
+                    
+                    // Animate each particle
+                    anime({
+                        targets: particle,
+                        opacity: [0, 0.8, 0],
+                        scale: [0, 1, 0],
+                        translateX: () => anime.random(-100, 100),
+                        translateY: () => anime.random(-100, 100),
+                        duration: anime.random(2000, 4000),
+                        delay: anime.random(0, 2000),
+                        loop: true,
+                        easing: 'easeInOutSine'
+                    });
+                }
+            }
+            
+            // Main loading sequence
+            const timeline = anime.timeline({
+                easing: 'easeOutExpo',
+                complete: function() {
+                    // Redirect to home page after animation completes
+                    setTimeout(() => {
+                        window.location.href = "/home";
+                    }, 500);
+                }
+            });
+            
+            // 1. Gamepad appears
+            timeline.add({
+                targets: '.gamepad',
+                opacity: [0, 1],
+                scale: [0.5, 1],
+                duration: 1000,
+                easing: 'easeOutElastic(1, .8)'
+            });
+            
+            // 2. Text animations
+            timeline.add({
+                targets: '.loading-text',
+                opacity: [0, 1],
+                translateY: [30, 0],
+                duration: 800,
+                offset: '-=500'
+            });
+            
+            timeline.add({
+                targets: '.loading-subtitle',
+                opacity: [0, 1],
+                translateY: [20, 0],
+                duration: 600,
+                offset: '-=400'
+            });
+            
+            timeline.add({
+                targets: '.percentage',
+                opacity: [0, 1],
+                scale: [0.8, 1],
+                duration: 500,
+                offset: '-=200'
+            });
+            
+            // 3. Gamepad filling animation
+            timeline.add({
+                targets: '.gamepad-fill',
+                opacity: [0, 0.8],
+                duration: 2000,
+                easing: 'easeInOutSine',
+                offset: '-=200'
+            });
+            
+            // 4. Buttons and controls lighting up sequentially
+            timeline.add({
+                targets: '.dpad-fill',
+                opacity: [0, 1],
+                scale: [0.8, 1],
+                duration: 300,
+                offset: '-=1500'
+            });
+            
+            timeline.add({
+                targets: '.button-fill',
+                opacity: [0, 1],
+                scale: [0.8, 1],
+                duration: 200,
+                delay: anime.stagger(100),
+                offset: '-=1200'
+            });
+            
+            timeline.add({
+                targets: '.stick-fill',
+                opacity: [0, 1],
+                scale: [0.8, 1],
+                duration: 400,
+                delay: anime.stagger(150),
+                offset: '-=800'
+            });
+            
+            // 5. Progress bar animation
+            let progress = 0;
+            const progressAnimation = setInterval(() => {
+                progress += Math.random() * 15 + 5;
+                if (progress > 100) progress = 100;
+                
+                progressBar.style.width = progress + '%';
+                percentage.textContent = Math.floor(progress) + '%';
+                
+                if (progress >= 100) {
+                    clearInterval(progressAnimation);
+                    
+                    // Final pulse animation
+                    anime({
+                        targets: '.gamepad-fill, .button-fill, .dpad-fill, .stick-fill',
+                        opacity: [0.8, 1, 0.8],
+                        duration: 1000,
+                        loop: 2,
+                        direction: 'alternate',
+                        easing: 'easeInOutSine',
+                        complete: function() {
+                            // Fade out everything
+                            anime({
+                                targets: '.loading-container',
+                                opacity: [1, 0],
+                                scale: [1, 1.1],
+                                duration: 800,
+                                easing: 'easeInExpo'
+                            });
+                        }
+                    });
+                }
+            }, 100);
+            
+            // Start progress animation after gamepad appears
+            setTimeout(() => {
+                // Progress bar starts after 1 second
+            }, 1000);
+            
+            // Create particles
+            createParticles();
+            
+            // Gamepad glow effect
+            anime({
+                targets: '.gamepad-body',
+                'stroke-width': [3, 5, 3],
+                duration: 2000,
+                loop: true,
+                direction: 'alternate',
+                easing: 'easeInOutSine'
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameHub - Premium Gaming Experience</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-orange: #ff6b35;
+            --accent-gold: #f7931e;
+            --bg-dark: #0a0a0a;
+            --bg-darker: #050505;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 107, 53, 0.1);
+            --text-primary: #ffffff;
+            --text-secondary: rgba(255, 255, 255, 0.7);
+            --shadow-glow: rgba(255, 107, 53, 0.15);
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, var(--bg-darker) 0%, var(--bg-dark) 50%, #0d0d0d 100%);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            overflow-y: auto;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* Optimized gradient background - reduced complexity */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(255, 107, 53, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(247, 147, 30, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 50% 50%, rgba(0, 212, 170, 0.06) 0%, transparent 45%);
+            animation: gradientFlow 30s ease-in-out infinite;
+            z-index: 0;
+            pointer-events: none;
+            filter: blur(40px);
+            will-change: transform;
+        }
+
+        @keyframes gradientFlow {
+            0%, 100% { 
+                transform: translate(0, 0) scale(1);
+            }
+            50% { 
+                transform: translate(5%, -5%) scale(1.03);
+            }
+        }
+
+        /* Floating orbs for depth */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(ellipse at 30% 40%, rgba(255, 107, 53, 0.12) 0%, transparent 28%),
+                radial-gradient(ellipse at 70% 60%, rgba(247, 147, 30, 0.1) 0%, transparent 32%);
+            animation: orbFloat 25s ease-in-out infinite;
+            z-index: 0;
+            pointer-events: none;
+            filter: blur(50px);
+            will-change: transform;
+        }
+
+        @keyframes orbFloat {
+            0%, 100% { 
+                transform: translate(0, 0);
+            }
+            50% { 
+                transform: translate(-8%, 8%);
+            }
+        }
+
+        /* Optimized Light Beams - reduced complexity */
+        .light-beam {
+            position: fixed;
+            width: 1px;
+            height: 120px;
+            background: linear-gradient(
+                to bottom,
+                transparent 0%,
+                rgba(255, 107, 53, 0.25) 50%,
+                transparent 100%
+            );
+            filter: blur(2px);
+            pointer-events: none;
+            z-index: 0;
+            will-change: transform;
+        }
+
+        .beam-1 {
+            top: -120px;
+            left: 20%;
+            animation: lightBeamFall 20s linear infinite;
+            opacity: 0.5;
+        }
+
+        .beam-2 {
+            top: -120px;
+            left: 60%;
+            animation: lightBeamFall 25s linear infinite 8s;
+            opacity: 0.4;
+        }
+
+        .beam-3 {
+            top: -120px;
+            left: 85%;
+            animation: lightBeamFall 22s linear infinite 15s;
+            opacity: 0.45;
+        }
+
+        @keyframes lightBeamFall {
+            0% { 
+                transform: translateY(0);
+                opacity: 0;
+            }
+            15% { 
+                opacity: 0.5;
+            }
+            85% { 
+                opacity: 0.5;
+            }
+            100% { 
+                transform: translateY(calc(100vh + 120px));
+                opacity: 0;
+            }
+        }
+
+        /* Optimized Grid Background */
+        .grid-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 107, 53, 0.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 107, 53, 0.025) 1px, transparent 1px);
+            background-size: 100px 100px;
+            z-index: 0;
+            pointer-events: none;
+            animation: gridMove 40s linear infinite;
+            opacity: 0.35;
+            will-change: transform;
+        }
+
+        @keyframes gridMove {
+            0% { 
+                transform: translateY(0);
+            }
+            100% { 
+                transform: translateY(100px);
+            }
+        }
+
+        /* Particles background */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Minimal Sleek Header - Optimized */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 1.25rem 3rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(5, 5, 5, 0.75);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 107, 53, 0.1);
+            z-index: 100;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Center Brand Container */
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            position: relative;
+        }
+
+        .brand-logo {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: logoGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes logoGlow {
+            0%, 100% { 
+                filter: drop-shadow(0 0 12px rgba(255, 107, 53, 0.4));
+            }
+            50% { 
+                filter: drop-shadow(0 0 20px rgba(255, 107, 53, 0.6));
+            }
+        }
+
+        .brand-logo svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .logo-piece {
+            animation: logoFloat 3s ease-in-out infinite;
+            stroke: var(--primary-orange);
+        }
+
+        .logo-dot {
+            animation: logoPulse 2s ease-in-out infinite;
+            fill: var(--accent-gold);
+        }
+
+        @keyframes logoFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-3px); }
+        }
+
+        @keyframes logoPulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+
+        .brand-name {
+            font-size: 2rem;
+            font-weight: 900;
+            letter-spacing: -1px;
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 50%, #ff6b35 100%);
+            background-size: 200% 100%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: brandShine 4s ease-in-out infinite;
+            text-transform: uppercase;
+            position: relative;
+        }
+
+        @keyframes brandShine {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        /* Header Navigation Buttons */
+        .header-nav {
+            position: absolute;
+            right: 3rem;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        /* About Me Button */
+        .about-button {
+            padding: 0.65rem 1.75rem;
+            background: rgba(10, 10, 10, 0.8);
+            border: 2px solid rgba(0, 212, 170, 0.3);
+            border-radius: 10px;
+            color: #00d4aa;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(10px);
+            box-shadow: 
+                0 0 20px rgba(0, 212, 170, 0),
+                inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        }
+
+        .about-button:hover {
+            background: rgba(0, 212, 170, 0.1);
+            border-color: rgba(0, 212, 170, 0.8);
+            color: #ffffff;
+            transform: scale(1.05);
+            box-shadow: 
+                0 0 30px rgba(0, 212, 170, 0.5),
+                0 0 60px rgba(0, 212, 170, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            text-shadow: 0 0 10px rgba(0, 212, 170, 0.5);
+        }
+
+        .about-button:active {
+            transform: scale(0.98);
+            box-shadow: 
+                0 0 20px rgba(0, 212, 170, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        }
+
+        /* Glowing EXIT Button */
+        .exit-button {
+            padding: 0.65rem 1.75rem;
+            background: rgba(10, 10, 10, 0.8);
+            border: 2px solid rgba(255, 107, 53, 0.3);
+            border-radius: 10px;
+            color: var(--primary-orange);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(10px);
+            box-shadow: 
+                0 0 20px rgba(255, 107, 53, 0),
+                inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        }
+
+        .exit-button:hover {
+            background: rgba(255, 107, 53, 0.1);
+            border-color: rgba(255, 107, 53, 0.8);
+            color: #ffffff;
+            transform: scale(1.05);
+            box-shadow: 
+                0 0 30px rgba(255, 107, 53, 0.5),
+                0 0 60px rgba(255, 107, 53, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            text-shadow: 0 0 10px rgba(255, 107, 53, 0.5);
+        }
+
+        .exit-button:active {
+            transform: scale(0.98);
+            box-shadow: 
+                0 0 20px rgba(255, 107, 53, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        }
+
+        /* Main Container */
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 8rem 4rem 4rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Welcome Section */
+        .welcome-section {
+            text-align: center;
+            margin-bottom: 5rem;
+            padding: 0 2rem;
+        }
+
+        .welcome-title {
+            font-size: 4.5rem;
+            font-weight: 900;
+            letter-spacing: -2px;
+            margin-bottom: 1.25rem;
+            line-height: 1.1;
+            background: linear-gradient(135deg, #ffffff 0%, rgba(255, 255, 255, 0.8) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+
+        .welcome-subtitle {
+            font-size: 1.25rem;
+            font-weight: 400;
+            color: var(--text-secondary);
+            letter-spacing: 0.3px;
+            line-height: 1.6;
+            opacity: 0;
+            transform: translateY(-10px);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .accent-text {
+            color: var(--primary-orange);
+            font-weight: 600;
+        }
+
+        /* Games Grid */
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 3.5rem 3rem;
+            padding: 0;
+            margin-bottom: 3rem;
+            width: 100%;
+        }
+
+        /* Ultra Premium Glass Card */
+        .game-card {
+            position: relative;
+            background: linear-gradient(
+                135deg,
+                rgba(255, 255, 255, 0.05) 0%,
+                rgba(255, 255, 255, 0.02) 100%
+            );
+            backdrop-filter: blur(15px) saturate(150%);
+            -webkit-backdrop-filter: blur(15px) saturate(150%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 28px;
+            padding: 3rem 2.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(30px) scale(0.95);
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            min-height: 440px;
+            will-change: transform;
+        }
+
+        /* Glowing gradient border effect */
+        .game-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(
+                135deg,
+                rgba(255, 107, 53, 0) 0%,
+                rgba(255, 107, 53, 0.4) 50%,
+                rgba(247, 147, 30, 0.4) 100%
+            );
+            border-radius: 28px;
+            opacity: 0;
+            z-index: -1;
+            transition: opacity 0.5s ease;
+            filter: blur(8px);
+        }
+
+        /* Inner glow effect */
+        .game-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(
+                circle at 50% 0%,
+                rgba(255, 107, 53, 0.08) 0%,
+                transparent 60%
+            );
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            pointer-events: none;
+            border-radius: 28px;
+        }
+
+        .game-card:hover {
+            transform: translateY(-16px) scale(1.02);
+            background: linear-gradient(
+                135deg,
+                rgba(255, 255, 255, 0.08) 0%,
+                rgba(255, 255, 255, 0.04) 100%
+            );
+            border-color: rgba(255, 107, 53, 0.6);
+            box-shadow: 
+                0 28px 68px rgba(0, 0, 0, 0.5),
+                0 0 0 1px rgba(255, 107, 53, 0.3),
+                0 0 60px rgba(255, 107, 53, 0.25),
+                inset 0 1px 0 rgba(255, 255, 255, 0.15);
+        }
+
+        .game-card:hover::before {
+            opacity: 1;
+        }
+
+        /* Game Icon Container */
+        .game-icon-wrapper {
+            position: relative;
+            width: 160px;
+            height: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .game-icon-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(
+                circle,
+                rgba(255, 107, 53, 0.12) 0%,
+                rgba(247, 147, 30, 0.08) 40%,
+                transparent 70%
+            );
+            border-radius: 50%;
+            filter: blur(15px);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            opacity: 0.8;
+        }
+
+        .game-card:hover .game-icon-bg {
+            background: radial-gradient(
+                circle,
+                rgba(255, 107, 53, 0.22) 0%,
+                rgba(247, 147, 30, 0.12) 40%,
+                transparent 70%
+            );
+            transform: scale(1.2);
+            filter: blur(18px);
+        }
+
+        .game-icon {
+            position: relative;
+            width: 140px;
+            height: 140px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            z-index: 2;
+        }
+
+        .game-card:hover .game-icon {
+            transform: scale(1.12) rotate(8deg);
+            filter: drop-shadow(0 10px 20px rgba(255, 107, 53, 0.3));
+        }
+
+        .game-icon object,
+        .game-icon svg {
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        /* Game Info */
+        .game-info {
+            text-align: center;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.25rem;
+            width: 100%;
+            z-index: 2;
+        }
+
+        .game-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: -1px;
+            margin: 0;
+            line-height: 1.2;
+            transition: all 0.3s ease;
+        }
+
+        .game-card:hover .game-title {
+            color: #ffffff;
+            text-shadow: 0 2px 20px rgba(255, 107, 53, 0.3);
+        }
+
+        .game-description {
+            font-size: 1.05rem;
+            font-weight: 400;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin: 0;
+            max-width: 280px;
+            transition: all 0.3s ease;
+        }
+
+        .game-card:hover .game-description {
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        /* Premium Play Button */
+        .play-button {
+            position: relative;
+            padding: 1rem 3rem;
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 16px;
+            font-weight: 700;
+            font-size: 1rem;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 
+                0 10px 30px rgba(255, 107, 53, 0.35),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+            z-index: 10;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* Shine effect */
+        .play-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.4),
+                transparent
+            );
+            transition: left 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .play-button:hover::before {
+            left: 100%;
+        }
+
+        .play-button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 
+                0 16px 42px rgba(255, 107, 53, 0.5),
+                0 0 30px rgba(255, 107, 53, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.4);
+            background: linear-gradient(135deg, #f7931e 0%, #ff6b35 100%);
+        }
+
+        .play-button:active {
+            transform: translateY(-1px) scale(1.02);
+            box-shadow: 
+                0 8px 20px rgba(255, 107, 53, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+
+        /* Responsive Design */
+        @media (min-width: 1400px) {
+            .games-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 4rem 3.5rem;
+            }
+            
+            .welcome-title {
+                font-size: 5rem;
+            }
+        }
+
+        @media (max-width: 1200px) {
+            .games-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 3rem 2.5rem;
+            }
+
+            .game-card {
+                padding: 2.5rem 2rem;
+                min-height: 420px;
+            }
+            
+            .welcome-title {
+                font-size: 4rem;
+            }
+            
+            .container {
+                padding: 7rem 3rem 3rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 1rem 1.5rem;
+            }
+            
+            .brand-logo {
+                width: 42px;
+                height: 42px;
+            }
+
+            .brand-name {
+                font-size: 1.5rem;
+                letter-spacing: -0.5px;
+            }
+            
+            .header-nav {
+                right: 1.5rem;
+                gap: 0.75rem;
+            }
+            
+            .about-button,
+            .exit-button {
+                padding: 0.55rem 1.25rem;
+                font-size: 0.75rem;
+                letter-spacing: 1px;
+            }
+
+            .container {
+                padding: 6rem 1.5rem 2rem;
+            }
+
+            .welcome-section {
+                margin-bottom: 3.5rem;
+                padding: 0 1rem;
+            }
+
+            .welcome-title {
+                font-size: 3rem;
+                letter-spacing: -1.5px;
+            }
+
+            .welcome-subtitle {
+                font-size: 1.1rem;
+            }
+
+            .games-grid {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+
+            .game-card {
+                padding: 2.5rem 2rem;
+                min-height: 400px;
+            }
+
+            .game-icon-wrapper {
+                width: 140px;
+                height: 140px;
+            }
+
+            .game-icon {
+                width: 120px;
+                height: 120px;
+            }
+
+            .game-title {
+                font-size: 1.75rem;
+            }
+
+            .game-description {
+                font-size: 1rem;
+            }
+
+            .play-button {
+                padding: 0.875rem 2.5rem;
+                font-size: 0.9rem;
+            }
+
+            .exit-button {
+                padding: 0.6rem 1.5rem;
+                font-size: 0.85rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header {
+                padding: 0.875rem 1rem;
+            }
+            
+            .brand {
+                gap: 0.75rem;
+            }
+            
+            .brand-logo {
+                width: 36px;
+                height: 36px;
+            }
+            
+            .brand-name {
+                font-size: 1.25rem;
+            }
+            
+            .header-nav {
+                right: 1rem;
+                gap: 0.5rem;
+            }
+            
+            .about-button,
+            .exit-button {
+                padding: 0.5rem 1rem;
+                font-size: 0.7rem;
+                letter-spacing: 0.8px;
+            }
+            
+            .welcome-section {
+                margin-bottom: 3rem;
+            }
+            
+            .welcome-title {
+                font-size: 2.5rem;
+                letter-spacing: -1px;
+            }
+            
+            .welcome-subtitle {
+                font-size: 1rem;
+            }
+
+            .games-grid {
+                gap: 2rem;
+            }
+
+            .game-card {
+                padding: 2rem 1.75rem;
+                min-height: 380px;
+            }
+            
+            .game-title {
+                font-size: 1.6rem;
+            }
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, var(--primary-orange), var(--accent-gold));
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, var(--accent-gold), var(--primary-orange));
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Light Beams -->
+    <div class="light-beam beam-1"></div>
+    <div class="light-beam beam-2"></div>
+    <div class="light-beam beam-3"></div>
+    
+    <!-- Animated Grid Background -->
+    <div class="grid-background"></div>
+    
+    <!-- Particles Background -->
+    <div id="particles-js"></div>
+
+    <!-- Premium Header -->
+    <header class="header">
+        <div class="brand">
+            <div class="brand-logo">
+                <svg viewBox="0 0 100 100">
+                    <polygon class="logo-piece" points="10,10 90,10 50,90" fill="none" stroke-width="4"/>
+                    <circle class="logo-dot" cx="50" cy="40" r="5"/>
+                </svg>
+            </div>
+            <div class="brand-name">GameHub</div>
+        </div>
+        <nav class="header-nav">
+            <a href="{{ url_for('about') }}" class="about-button">About Me</a>
+            <a href="{{ url_for('logout') }}" class="exit-button">EXIT</a>
+        </nav>
+    </header>
+
+    <!-- Main Container -->
+    <main class="container">
+        <!-- Welcome Section -->
+        <section class="welcome-section">
+            <h1 class="welcome-title">Welcome to GameHub</h1>
+            <p class="welcome-subtitle">Your premium destination for <span class="accent-text">classic games</span></p>
+        </section>
+
+        <!-- Games Grid -->
+        <div class="games-grid">
+            <!-- Snake Game -->
+            <div class="game-card" data-game="snake">
+                <div class="game-icon-wrapper">
+                    <div class="game-icon-bg"></div>
+                    <div class="game-icon">
+                        <object data="{{ url_for('static', filename='images/snake-icon.svg') }}" type="image/svg+xml"></object>
+                    </div>
+                </div>
+                <div class="game-info">
+                    <h3 class="game-title">Snake</h3>
+                    <p class="game-description">Navigate and grow your snake in this classic arcade game</p>
+                    <a href="{{ url_for('snake_game') }}" class="play-button">Play Now</a>
+                </div>
+            </div>
+
+            <!-- Tic Tac Toe -->
+            <div class="game-card" data-game="tictactoe">
+                <div class="game-icon-wrapper">
+                    <div class="game-icon-bg"></div>
+                    <div class="game-icon">
+                        <object data="{{ url_for('static', filename='images/tictactoe-icon.svg') }}" type="image/svg+xml"></object>
+                    </div>
+                </div>
+                <div class="game-info">
+                    <h3 class="game-title">Tic Tac Toe</h3>
+                    <p class="game-description">Challenge the AI in this classic game of X's and O's</p>
+                    <a href="{{ url_for('tictactoe_game') }}" class="play-button">Play Now</a>
+                </div>
+            </div>
+
+            <!-- Minesweeper -->
+            <div class="game-card" data-game="minesweeper">
+                <div class="game-icon-wrapper">
+                    <div class="game-icon-bg"></div>
+                    <div class="game-icon">
+                        <object data="{{ url_for('static', filename='images/minesweeper-icon.svg') }}" type="image/svg+xml"></object>
+                    </div>
+                </div>
+                <div class="game-info">
+                    <h3 class="game-title">Minesweeper</h3>
+                    <p class="game-description">Test your logic and memory in this challenging puzzle</p>
+                    <a href="{{ url_for('minesweeper_game') }}" class="play-button">Play Now</a>
+                </div>
+            </div>
+
+            <!-- Flappy Bird -->
+            <div class="game-card" data-game="flappybird">
+                <div class="game-icon-wrapper">
+                    <div class="game-icon-bg"></div>
+                    <div class="game-icon">
+                        <object data="{{ url_for('static', filename='images/flappybird-icon.svg') }}" type="image/svg+xml"></object>
+                    </div>
+                </div>
+                <div class="game-info">
+                    <h3 class="game-title">Flappy Bird</h3>
+                    <p class="game-description">Guide your bird through the obstacles</p>
+                    <a href="{{ url_for('flappybird_game') }}" class="play-button">Play Now</a>
+                </div>
+            </div>
+
+            <!-- Tetris -->
+            <div class="game-card" data-game="tetris">
+                <div class="game-icon-wrapper">
+                    <div class="game-icon-bg"></div>
+                    <div class="game-icon">
+                        <object data="{{ url_for('static', filename='images/tetris-icon.svg') }}" type="image/svg+xml"></object>
+                    </div>
+                </div>
+                <div class="game-info">
+                    <h3 class="game-title">Tetris</h3>
+                    <p class="game-description">Stack blocks and clear lines in this timeless puzzle game</p>
+                    <a href="{{ url_for('tetris_game') }}" class="play-button">Play Now</a>
+                </div>
+            </div>
+
+            <!-- Sand Tetris -->
+            <div class="game-card" data-game="sandtetris">
+                <div class="game-icon-wrapper">
+                    <div class="game-icon-bg"></div>
+                    <div class="game-icon">
+                        <object data="{{ url_for('static', filename='images/sandtetris-icon.svg') }}" type="image/svg+xml"></object>
+                    </div>
+                </div>
+                <div class="game-info">
+                    <h3 class="game-title">Sand Tetris</h3>
+                    <p class="game-description">Falling sand physics meets classic Tetris gameplay</p>
+                    <a href="{{ url_for('sandtetris_game') }}" class="play-button">Play Now</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        // Optimized Particles.js configuration - reduced for performance
+        particlesJS('particles-js', {
+            particles: {
+                number: { value: 50, density: { enable: true, value_area: 1000 } },
+                color: { value: ['#ff6b35', '#f7931e'] },
+                shape: { 
+                    type: 'circle',
+                    stroke: { width: 0, color: '#000000' }
+                },
+                opacity: { 
+                    value: 0.18, 
+                    random: true, 
+                    anim: { enable: true, speed: 0.6, opacity_min: 0.05, sync: false } 
+                },
+                size: { 
+                    value: 3, 
+                    random: true, 
+                    anim: { enable: true, speed: 2, size_min: 0.5, sync: false } 
+                },
+                line_linked: {
+                    enable: true,
+                    distance: 150,
+                    color: '#ff6b35',
+                    opacity: 0.12,
+                    width: 1
+                },
+                move: {
+                    enable: true,
+                    speed: 1.5,
+                    direction: 'none',
+                    random: true,
+                    straight: false,
+                    out_mode: 'out',
+                    bounce: false,
+                    attract: { enable: false }
+                }
+            },
+            interactivity: {
+                detect_on: 'canvas',
+                events: {
+                    onhover: { enable: true, mode: 'grab' },
+                    onclick: { enable: false },
+                    resize: true
+                },
+                modes: {
+                    grab: { 
+                        distance: 180, 
+                        line_linked: { opacity: 0.3 } 
+                    }
+                }
+            },
+            retina_detect: false
+        });
+
+        // Anime.js animations
+        document.addEventListener('DOMContentLoaded', () => {
+            // Welcome title animation
+            anime({
+                targets: '.welcome-title',
+                opacity: [0, 1],
+                translateY: [-40, 0],
+                duration: 1400,
+                delay: 300,
+                easing: 'easeOutExpo'
+            });
+
+            // Welcome subtitle animation
+            anime({
+                targets: '.welcome-subtitle',
+                opacity: [0, 1],
+                translateY: [-25, 0],
+                duration: 1200,
+                delay: 500,
+                easing: 'easeOutExpo'
+            });
+
+            // Game cards staggered entrance animation
+            anime({
+                targets: '.game-card',
+                opacity: [0, 1],
+                translateY: [50, 0],
+                scale: [0.92, 1],
+                delay: anime.stagger(150, {start: 700}),
+                duration: 1200,
+                easing: 'easeOutExpo'
+            });
+
+            // Enhanced hover animations for icons
+            document.querySelectorAll('.game-card').forEach(card => {
+                const icon = card.querySelector('.game-icon');
+                const iconBg = card.querySelector('.game-icon-bg');
+                
+                card.addEventListener('mouseenter', () => {
+                    anime({
+                        targets: icon,
+                        scale: [1, 1.12],
+                        rotate: ['0deg', '8deg'],
+                        duration: 600,
+                        easing: 'easeOutElastic(1, 0.6)'
+                    });
+                });
+
+                card.addEventListener('mouseleave', () => {
+                    anime({
+                        targets: icon,
+                        scale: [1.12, 1],
+                        rotate: ['8deg', '0deg'],
+                        duration: 600,
+                        easing: 'easeOutElastic(1, 0.6)'
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - GameHub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="auth-page">
+    <div class="animated-background">
+        <canvas id="particleCanvas"></canvas>
+    </div>
+
+    <div class="auth-container">
+        <div class="auth-box">
+            <div class="logo-container">
+                <svg class="logo-svg" viewBox="0 0 100 100" width="60" height="60">
+                    <polygon class="logo-piece" points="10,10 90,10 50,90" fill="none" stroke="var(--primary-color)" stroke-width="4"/>
+                    <circle class="logo-dot" cx="50" cy="40" r="5" fill="var(--accent-color)"/>
+                </svg>
+                <h1 class="auth-title">GameHub</h1>
+            </div>
+
+            <form method="POST" action="{{ url_for('login') }}" class="auth-form">
+                <div class="form-group glass-input">
+                    <input type="text" id="username" name="username" required placeholder="Username">
+                </div>
+                <div class="form-group glass-input">
+                    <input type="password" id="password" name="password" required placeholder="Password">
+                </div>
+                <button type="submit" class="auth-button glow-button">Login</button>
+                
+                <div class="divider">
+                    <span>or</span>
+                </div>
+                
+                <button type="submit" name="quick_login" value="1" class="quick-login-button">
+                    Quick Demo Login
+                </button>
+            </form>
+
+            <div class="auth-links">
+                <p>Don't have an account? <a href="{{ url_for('signup') }}">Sign Up</a></p>
+            </div>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="{{ url_for('static', filename='js/animations.js') }}"></script>
+</body>
+</html>

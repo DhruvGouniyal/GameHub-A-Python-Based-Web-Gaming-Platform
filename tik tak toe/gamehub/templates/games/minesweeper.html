@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minesweeper - GameHub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .game-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: calc(100vh - 60px);
+            padding: 2rem;
+        }
+
+        .game-title {
+            color: #fff;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .game-info {
+            display: flex;
+            justify-content: space-between;
+            width: 400px;
+            margin-bottom: 1rem;
+        }
+
+        .info-item {
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .board {
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            gap: 2px;
+            background: rgba(124, 58, 237, 0.2);
+            padding: 5px;
+            border-radius: 8px;
+        }
+
+        .cell {
+            width: 35px;
+            height: 35px;
+            background: rgba(17, 24, 39, 0.7);
+            border: 1px solid rgba(124, 58, 237, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            color: white;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .cell.revealed {
+            background: rgba(45, 135, 255, 0.1);
+        }
+
+        .cell.mine {
+            background: #ff4444;
+        }
+
+        .cell.flagged {
+            background: rgba(124, 58, 237, 0.3);
+        }
+
+        .control-btn {
+            background: linear-gradient(45deg, #7c3aed, #2d87ff);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            margin-top: 1rem;
+            transition: transform 0.2s ease;
+        }
+
+        .control-btn:hover {
+            transform: scale(1.05);
+        }
+
+        #gameOver {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(17, 24, 39, 0.95);
+            padding: 2rem;
+            border-radius: 16px;
+            text-align: center;
+            z-index: 100;
+        }
+
+        #gameOver h2 {
+            color: #fff;
+            margin-bottom: 1rem;
+        }
+
+        /* Hide navbar */
+        .navbar {
+            display: none;
+        }
+
+        /* Logo and brand in top left */
+        .brand-header {
+            position: fixed;
+            top: 1rem;
+            left: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            z-index: 100;
+        }
+
+        .brand-logo {
+            width: 35px;
+            height: 35px;
+            filter: drop-shadow(0 0 10px rgba(255, 107, 53, 0.4));
+        }
+
+        .brand-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ff6b35, #f7931e, #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.5px;
+        }
+
+        /* Home button in top right */
+        .home-btn {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.2), rgba(247, 147, 30, 0.2));
+            color: white;
+            border: 2px solid rgba(255, 107, 53, 0.5);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-decoration: none;
+            z-index: 100;
+        }
+
+        .home-btn:hover {
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.4), rgba(247, 147, 30, 0.4));
+            border-color: #ff6b35;
+            transform: translateY(-2px);
+        }
+
+        /* Adjust game container */
+        .game-container {
+            padding-top: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Brand Header (Top Left) -->
+    <div class="brand-header">
+        <svg class="brand-logo" viewBox="0 0 100 100">
+            <polygon points="10,10 90,10 50,90" fill="none" stroke="#ff6b35" stroke-width="4"/>
+            <circle cx="50" cy="40" r="5" fill="#f7931e"/>
+        </svg>
+        <span class="brand-name">GameHub</span>
+    </div>
+
+    <!-- Home Button (Top Right) -->
+    <a href="{{ url_for('home') }}" class="home-btn">HOME</a>
+
+    <div class="game-container">
+        <h1 class="game-title">Minesweeper</h1>
+        <div class="game-info">
+            <span class="info-item">Mines: <span id="mineCount">10</span></span>
+            <span class="info-item">Flags: <span id="flagCount">0</span></span>
+        </div>
+        <div class="board" id="board"></div>
+        <button class="control-btn" id="restartButton">New Game</button>
+    </div>
+
+    <div id="gameOver">
+        <h2 id="gameOverText"></h2>
+        <button class="control-btn" onclick="location.reload()">Play Again</button>
+    </div>
+
+    <script>
+        const board = document.getElementById('board');
+        const mineCountDisplay = document.getElementById('mineCount');
+        const flagCountDisplay = document.getElementById('flagCount');
+        const gameOverScreen = document.getElementById('gameOver');
+        const gameOverText = document.getElementById('gameOverText');
+        const restartButton = document.getElementById('restartButton');
+
+        const BOARD_SIZE = 10;
+        const MINE_COUNT = 10;
+        let grid = [];
+        let mineLocations = [];
+        let flagCount = 0;
+        let gameActive = true;
+
+        function initializeBoard() {
+            // Clear existing board
+            board.innerHTML = '';
+            grid = [];
+            mineLocations = [];
+            flagCount = 0;
+            gameActive = true;
+            gameOverScreen.style.display = 'none';
+            flagCountDisplay.textContent = flagCount;
+
+            // Create grid
+            for (let i = 0; i < BOARD_SIZE; i++) {
+                grid[i] = [];
+                for (let j = 0; j < BOARD_SIZE; j++) {
+                    const cell = document.createElement('div');
+                    cell.classList.add('cell');
+                    cell.dataset.row = i;
+                    cell.dataset.col = j;
+                    cell.addEventListener('click', handleClick);
+                    cell.addEventListener('contextmenu', handleRightClick);
+                    board.appendChild(cell);
+                    grid[i][j] = {
+                        element: cell,
+                        isMine: false,
+                        isRevealed: false,
+                        isFlagged: false,
+                        neighborMines: 0
+                    };
+                }
+            }
+
+            // Place mines
+            for (let i = 0; i < MINE_COUNT; i++) {
+                let row, col;
+                do {
+                    row = Math.floor(Math.random() * BOARD_SIZE);
+                    col = Math.floor(Math.random() * BOARD_SIZE);
+                } while (grid[row][col].isMine);
+
+                grid[row][col].isMine = true;
+                mineLocations.push({ row, col });
+            }
+
+            // Calculate neighbor mines
+            for (let i = 0; i < BOARD_SIZE; i++) {
+                for (let j = 0; j < BOARD_SIZE; j++) {
+                    if (!grid[i][j].isMine) {
+                        grid[i][j].neighborMines = countNeighborMines(i, j);
+                    }
+                }
+            }
+        }
+
+        function handleClick(e) {
+            if (!gameActive) return;
+            const row = parseInt(e.target.dataset.row);
+            const col = parseInt(e.target.dataset.col);
+            const cell = grid[row][col];
+
+            if (cell.isFlagged) return;
+
+            if (cell.isMine) {
+                gameOver(false);
+            } else {
+                revealCell(row, col);
+                checkWin();
+            }
+        }
+
+        function handleRightClick(e) {
+            e.preventDefault();
+            if (!gameActive) return;
+            const row = parseInt(e.target.dataset.row);
+            const col = parseInt(e.target.dataset.col);
+            const cell = grid[row][col];
+
+            if (!cell.isRevealed) {
+                cell.isFlagged = !cell.isFlagged;
+                cell.element.classList.toggle('flagged');
+                flagCount += cell.isFlagged ? 1 : -1;
+                flagCountDisplay.textContent = flagCount;
+                checkWin();
+            }
+        }
+
+        function revealCell(row, col) {
+            const cell = grid[row][col];
+            if (cell.isRevealed || cell.isFlagged) return;
+
+            cell.isRevealed = true;
+            cell.element.classList.add('revealed');
+
+            if (cell.neighborMines === 0) {
+                cell.element.textContent = '';
+                // Reveal neighbors
+                for (let i = -1; i <= 1; i++) {
+                    for (let j = -1; j <= 1; j++) {
+                        const newRow = row + i;
+                        const newCol = col + j;
+                        if (newRow >= 0 && newRow < BOARD_SIZE && 
+                            newCol >= 0 && newCol < BOARD_SIZE) {
+                            revealCell(newRow, newCol);
+                        }
+                    }
+                }
+            } else {
+                cell.element.textContent = cell.neighborMines;
+            }
+        }
+
+        function countNeighborMines(row, col) {
+            let count = 0;
+            for (let i = -1; i <= 1; i++) {
+                for (let j = -1; j <= 1; j++) {
+                    const newRow = row + i;
+                    const newCol = col + j;
+                    if (newRow >= 0 && newRow < BOARD_SIZE && 
+                        newCol >= 0 && newCol < BOARD_SIZE &&
+                        grid[newRow][newCol].isMine) {
+                        count++;
+                    }
+                }
+            }
+            return count;
+        }
+
+        function gameOver(won) {
+            gameActive = false;
+            // Reveal all mines
+            mineLocations.forEach(({ row, col }) => {
+                const cell = grid[row][col];
+                cell.element.classList.add('mine');
+                cell.element.textContent = '💣';
+            });
+            
+            gameOverScreen.style.display = 'block';
+            gameOverText.textContent = won ? 'Congratulations! You Won!' : 'Game Over!';
+        }
+
+        function checkWin() {
+            let unrevealedSafeCells = 0;
+            let correctFlags = 0;
+
+            for (let i = 0; i < BOARD_SIZE; i++) {
+                for (let j = 0; j < BOARD_SIZE; j++) {
+                    const cell = grid[i][j];
+                    if (!cell.isRevealed && !cell.isMine) {
+                        unrevealedSafeCells++;
+                    }
+                    if (cell.isFlagged && cell.isMine) {
+                        correctFlags++;
+                    }
+                }
+            }
+
+            if ((unrevealedSafeCells === 0) || (correctFlags === MINE_COUNT && flagCount === MINE_COUNT)) {
+                gameOver(true);
+            }
+        }
+
+        restartButton.addEventListener('click', initializeBoard);
+        document.addEventListener('contextmenu', e => e.preventDefault());
+
+        // Start the game
+        initializeBoard();
+    </script>
+</body>
+</html>

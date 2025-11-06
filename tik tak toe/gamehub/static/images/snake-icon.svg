@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+    <defs>
+        <linearGradient id="snakeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#ff6b35;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#f7931e;stop-opacity:1" />
+        </linearGradient>
+        <linearGradient id="circleGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#1a1a2e;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#2a2a3e;stop-opacity:1" />
+        </linearGradient>
+    </defs>
+    
+    <!-- Background Circle -->
+    <circle cx="100" cy="100" r="95" fill="url(#circleGradient)" stroke="#ff6b35" stroke-width="3" opacity="0.95"/>
+    
+    <!-- Glow Effect -->
+    <circle cx="100" cy="100" r="95" fill="none" stroke="#ff6b35" stroke-width="2" opacity="0.3">
+        <animate attributeName="r" values="95;98;95" dur="2s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.3;0.6;0.3" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    
+    <!-- Snake Body -->
+    <path d="M60,100 Q80,80 100,80 T140,100 T160,140" 
+          fill="none" 
+          stroke="url(#snakeGradient)" 
+          stroke-width="16" 
+          stroke-linecap="round"
+          stroke-linejoin="round">
+        <animate attributeName="d" 
+                 values="M60,100 Q80,80 100,80 T140,100 T160,140;
+                         M60,100 Q80,85 100,85 T140,105 T160,135;
+                         M60,100 Q80,80 100,80 T140,100 T160,140" 
+                 dur="3s" 
+                 repeatCount="indefinite"/>
+    </path>
+    
+    <!-- Snake Head with Eye -->
+    <circle cx="160" cy="140" r="12" fill="url(#snakeGradient)">
+        <animate attributeName="cy" values="140;135;140" dur="3s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="163" cy="137" r="3" fill="#00d4aa">
+        <animate attributeName="cy" values="137;132;137" dur="3s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="1;0.5;1" dur="0.5s" repeatCount="indefinite"/>
+    </circle>
+    
+    <!-- Food/Target -->
+    <circle cx="70" cy="60" r="8" fill="#00d4aa">
+        <animate attributeName="r" values="8;10;8" dur="1s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.8;1;0.8" dur="1s" repeatCount="indefinite"/>
+    </circle>
+</svg>
